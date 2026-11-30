@@ -138,6 +138,7 @@ Patch42: 0032-module-hash-revocation.patch--rebase-to-6.12.0-206.100.3.1.patch
 #Patch43: 0001-gfs2-fix-debugfs-access.patch: GFS2 not supported
 Patch44: 0033-CP-46343-common-data-structure-padding-rebase-to-6.12.0-206.100.3.1.patch
 Patch45: 0034-CP-46343-reserve-cpuid-leaves-for-future-use.patch
+Patch46: 0036-identify-XCP-ng-PRIVCMD_FILTERING_ABI_VERSION.patch
 #Patch46: abi-version.patch: Citrix specific patch
 
 #XCP-ng patches
@@ -496,6 +497,7 @@ fi
 - Sync hypercall filter and Xen public headers with XS kernel-6.6.138-3.xs9
 - Bump PRIVCMD_FILTERING_ABI_VERSION to 0x90003 to match xen 4.21
 - Replace the linux.xs SBAT entry with linux.xcpng
+- Identify XCP-ng in PRIVCMD_FILTERING_ABI_VERSION (vendor bit 31)
 
 * Wed Nov 04 2026 Yann Dirson <yann.dirson@vates.tech> - 6.12.0-4
 - Change package name to kernel-xcpng, obsoletes older "kernel"
