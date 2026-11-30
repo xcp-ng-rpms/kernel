@@ -34,7 +34,7 @@
 Name: kernel-xcpng
 License: GPLv2
 Version: %{usver}
-Release: 4%{dist}
+Release: 5%{dist}
 ExclusiveOS: Linux
 Summary: The Linux kernel
 BuildRequires: kmod
@@ -488,6 +488,10 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Mon Nov 30 2026 Corentin Oparowski <corentin.oparowski@vates.tech> - 6.12.0-5
+- Sync hypercall filter and Xen public headers with XS kernel-6.6.138-3.xs9
+- Bump PRIVCMD_FILTERING_ABI_VERSION to 0x90003 to match xen 4.21
+
 * Wed Nov 04 2026 Yann Dirson <yann.dirson@vates.tech> - 6.12.0-4
 - Change package name to kernel-xcpng, obsoletes older "kernel"
 - Stop using obsolete space separator in *Requires lists
