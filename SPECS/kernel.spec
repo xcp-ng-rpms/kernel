@@ -208,6 +208,10 @@ Provides: python3-perf
 
 %prep
 %autosetup -p1 -n linux-%{usver}
+
+# SBAT: replace the inherited XS vendor entry (linux.xs) with the XCP-ng one
+sed -i '/^linux\.xs,/d' arch/x86/boot/sbat.csv
+echo "linux.xcpng,1,XCP-ng,%{name},%{version}-%{release},https://github.com/xcp-ng-rpms/kernel/" >> arch/x86/boot/sbat.csv
 %{?_cov_prepare}
 
 %build
@@ -491,6 +495,7 @@ fi
 * Mon Nov 30 2026 Corentin Oparowski <corentin.oparowski@vates.tech> - 6.12.0-5
 - Sync hypercall filter and Xen public headers with XS kernel-6.6.138-3.xs9
 - Bump PRIVCMD_FILTERING_ABI_VERSION to 0x90003 to match xen 4.21
+- Replace the linux.xs SBAT entry with linux.xcpng
 
 * Wed Nov 04 2026 Yann Dirson <yann.dirson@vates.tech> - 6.12.0-4
 - Change package name to kernel-xcpng, obsoletes older "kernel"
