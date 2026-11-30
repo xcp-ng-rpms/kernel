@@ -87,6 +87,7 @@ Requires(posttrans): coreutils, dracut, kmod
 Source0: UEK8-6.12.0-206.100.3.1.tar.xz
 Source1: kernel-x86_64.config
 Source2: macros.kernel
+Source5: module-hash-list.csv
 %if %{do_kabichk}
 Source3: check-kabi
 Source4: Module.kabi
@@ -226,6 +227,7 @@ echo "linux.xcpng,1,XCP-ng,%{name},%{version}-%{release},https://github.com/xcp-
 export AFTER_LINK='sh -xc "/usr/lib/rpm/debugedit -b %{buildroot} -d /usr/src/debug -i $@ > $@.id"'
 
 cp -f %{SOURCE1} .config
+cp -f %{SOURCE5} .
 # make sure configuration is up to date
 %{?_cov_wrap} make olddefconfig
 bash -c 'diff -u <(grep -v "^#" .config) <(grep -v "^#" %{SOURCE1})'
@@ -498,6 +500,7 @@ fi
 - Bump PRIVCMD_FILTERING_ABI_VERSION to 0x90003 to match xen 4.21
 - Replace the linux.xs SBAT entry with linux.xcpng
 - Identify XCP-ng in PRIVCMD_FILTERING_ABI_VERSION (vendor bit 31)
+- Enable revocation of out-of-tree modules by hash (module-hash-list.csv)
 
 * Wed Nov 04 2026 Yann Dirson <yann.dirson@vates.tech> - 6.12.0-4
 - Change package name to kernel-xcpng, obsoletes older "kernel"
