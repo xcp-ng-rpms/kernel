@@ -488,7 +488,7 @@ fi
 %{?_cov_results_package}
 
 %changelog
-# * next
+# * next - 6.12.0-5
 # - drop disable-mitigations-by-default patch in favor of kernel config tuning.
 
 * Wed Nov 04 2026 Yann Dirson <yann.dirson@vates.tech> - 6.12.0-4
