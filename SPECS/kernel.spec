@@ -1,6 +1,10 @@
 %global package_speccommit ccb8ee3c01ade60b0ee7a22436d4b25d84702ae4
 %global usver 6.12.0
-%define uname 6.12.0
+# uname -r must be unique per package build: anything providing "kernel" is
+# installonly for dnf, so an update is installed alongside the running kernel
+# and the two must not share any file.
+# (%%define is expanded lazily, so %%{release} is available where this is used)
+%define uname %{usver}-%{release}
 %define short_uname 6.12
 %define srcpath /usr/src/kernels/%{uname}-%{_arch}
 
@@ -34,7 +38,7 @@
 Name: kernel-xcpng
 License: GPLv2
 Version: %{usver}
-Release: 4%{dist}
+Release: 5%{dist}
 ExclusiveOS: Linux
 Summary: The Linux kernel
 BuildRequires: kmod
@@ -208,6 +212,8 @@ Provides: python3-perf
 
 %prep
 %autosetup -p1 -n linux-%{usver}
+# Make the built kernel report the uname above
+sed -i 's/^EXTRAVERSION =.*/EXTRAVERSION = -%{release}/' Makefile
 %{?_cov_prepare}
 
 %build
@@ -431,8 +437,10 @@ fi
 
 %files
 /boot/vmlinuz-%{uname}
-/boot/vmlinuz-%{short_uname}-xen
-/boot/initrd-%{short_uname}-xen.img
+# Shared by all installed kernels; update-grub (grub file trigger on /boot)
+# points them to the newest one
+%ghost /boot/vmlinuz-%{short_uname}-xen
+%ghost /boot/initrd-%{short_uname}-xen.img
 %ghost /boot/initrd-%{uname}.img
 /boot/System.map-%{uname}
 /boot/config-%{uname}
@@ -488,6 +496,11 @@ fi
 %{?_cov_results_package}
 
 %changelog
+* Mon Dec 07 2026 Corentin Oparowski <corentin.oparowski@vates.tech> - 6.12.0-5
+- Use %%{version}-%%{release} as uname, so several kernels can be installed
+  side by side and dnf (which treats them as installonly) can upgrade
+- Make the /boot/*-6.12-xen symlinks %ghost, they are managed by update-grub
+
 * Wed Nov 04 2026 Yann Dirson <yann.dirson@vates.tech> - 6.12.0-4
 - Change package name to kernel-xcpng, obsoletes older "kernel"
 - Stop using obsolete space separator in *Requires lists
