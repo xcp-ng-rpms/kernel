@@ -51,7 +51,7 @@
 Name: kernel
 License: GPLv2
 Version: %{usver}
-Release: cip%{cipver}.%{?xsrel}.1.kernelpreview.1%{?dist}
+Release: cip%{cipver}.%{?xsrel}.1.0.kernelpreview.1%{?dist}
 ExclusiveArch: x86_64
 ExclusiveOS: Linux
 Summary: The Linux kernel
@@ -1211,7 +1211,7 @@ fi
 
 %changelog
 
-* Mon Nov 23 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.325-cip137.8.0.51.1.kernelpreview.1
+* Mon Nov 23 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.325-cip137.8.0.51.1.0.kernelpreview.1
 - Note that the incomplete backport to CVE-2026-64600 was already pulled in 4.19.325-cip137.8.0.46.16.kernelpreview.1
 - Sync with 4.19.19-8.0.51.1:
   - Fix regression on AES-GCM encryption through AF_ALG
