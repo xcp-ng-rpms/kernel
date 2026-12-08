@@ -435,9 +435,18 @@ if [ -e %{_localstatedir}/lib/rpm-state/regenerate-initrd-%{uname} ]; then
     dracut -f /boot/initrd-%{uname}.img %{uname}
 fi
 
+# Point the /boot/*-xen symlinks to the newest kernel and regenerate grub.cfg.
+# Don't rely on grub's /boot file trigger: on XCP-ng it is carried by the
+# "grub" package, which is not installed (only grub-efi is).
+%{_sbindir}/update-grub || :
+
+%postun
+# The removed kernel may be the one the /boot/*-xen symlinks point to
+%{_sbindir}/update-grub || :
+
 %files
 /boot/vmlinuz-%{uname}
-# Shared by all installed kernels; update-grub (grub file trigger on /boot)
+# Shared by all installed kernels; update-grub (run from %%posttrans/%%postun)
 # points them to the newest one
 %ghost /boot/vmlinuz-%{short_uname}-xen
 %ghost /boot/initrd-%{short_uname}-xen.img
@@ -500,6 +509,7 @@ fi
 - Use %%{version}-%%{release} as uname, so several kernels can be installed
   side by side and dnf (which treats them as installonly) can upgrade
 - Make the /boot/*-6.12-xen symlinks %ghost, they are managed by update-grub
+- Run update-grub on install/removal, as grub's file trigger is not installed
 
 * Wed Nov 04 2026 Yann Dirson <yann.dirson@vates.tech> - 6.12.0-4
 - Change package name to kernel-xcpng, obsoletes older "kernel"
