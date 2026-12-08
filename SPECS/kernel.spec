@@ -44,7 +44,7 @@
 Name: kernel
 License: GPLv2
 Version: 4.19.19
-Release: %{?xsrel}.1%{?dist}
+Release: %{?xsrel}.2%{?dist}
 ExclusiveArch: x86_64
 ExclusiveOS: Linux
 Summary: The Linux kernel
@@ -811,6 +811,9 @@ Patch1028: 0002-xen-netback-fix-error-path-of-xenvif_connect_data.patch
 # Fix crash on empty plaintext (regression in 8.0.49 / 8.0.51)
 Patch1029: 0001-crypto-x86-aesni-gcm-fix-crash-on-empty-plaintext.patch
 
+# CVE-2026-143152
+Patch1030: 0001-tcp-do-not-coalesce-segments-after-FIN.patch
+
 %description
 The kernel package contains the Linux kernel (vmlinuz), the core of any
 Linux operating system. The kernel handles the basic functions of the operating
@@ -1180,6 +1183,10 @@ fi
 %{?_cov_results_package}
 
 %changelog
+
+* Mon Dec 07 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.19-8.0.51.2
+- Fix for CVE-2026-143152 (Potential remote memory corruption when using TCP Rx ZeroCopy)
+
 * Fri Nov 20 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.19-8.0.51.1
 - Fix regression on AES-GCM encryption through AF_ALG
 - Fix incomplete backport to CVE-2026-64600 (RefluXFS)
