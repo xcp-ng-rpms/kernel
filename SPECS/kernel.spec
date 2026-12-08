@@ -38,7 +38,7 @@
 Name: kernel-xcpng
 License: GPLv2
 Version: %{usver}
-Release: 5%{dist}
+Release: 5.0.XCP4006v2.1%{dist}
 ExclusiveOS: Linux
 Summary: The Linux kernel
 BuildRequires: kmod
