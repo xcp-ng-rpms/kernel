@@ -1,9 +1,10 @@
 %global package_speccommit ccb8ee3c01ade60b0ee7a22436d4b25d84702ae4
 %global usver 6.12.0
-# XCP-ng: uname -r must be unique per package build: anything providing "kernel" is
+# XCP-ng: uname -r must be unique per released package: anything providing "kernel" is
 # install only for dnf, so an update is installed alongside the running kernel
 # and the two must not share any file.
-%define uname %{usver}-%{release}
+%define kernel_release %(r=%{release}; echo ${r%%+b*})
+%define uname %{usver}-%{kernel_release}
 %define short_uname 6.12
 %define srcpath /usr/src/kernels/%{uname}-%{_arch}
 
@@ -212,7 +213,7 @@ Provides: python3-perf
 %prep
 %autosetup -p1 -n linux-%{usver}
 # XCP-ng: make the built kernel report the uname above
-sed -i 's/^EXTRAVERSION =.*/EXTRAVERSION = -%{release}/' Makefile
+sed -i 's/^EXTRAVERSION =.*/EXTRAVERSION = -%{kernel_release}/' Makefile
 %{?_cov_prepare}
 
 %build
