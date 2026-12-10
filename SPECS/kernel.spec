@@ -44,7 +44,7 @@
 Name: kernel
 License: GPLv2
 Version: 4.19.19
-Release: %{?xsrel}.2%{?dist}
+Release: %{?xsrel}.3%{?dist}
 ExclusiveArch: x86_64
 ExclusiveOS: Linux
 Summary: The Linux kernel
@@ -814,6 +814,18 @@ Patch1029: 0001-crypto-x86-aesni-gcm-fix-crash-on-empty-plaintext.patch
 # CVE-2026-143152
 Patch1030: 0001-tcp-do-not-coalesce-segments-after-FIN.patch
 
+# XSA-544
+Patch1031: xen-blkback-avoid-freeing-xenbus-device-before-end-o.patch
+
+# XSA-545
+Patch1032: xen-pciback-fix-config-space-access-validation.patch
+
+# XSA-546
+Patch1033: xen-netback-serialise-multicast-filter-list-updates-.patch
+
+# XSA-547
+Patch1034: xen-netback-reset-the-hash-configuration-when-the-co.patch
+
 %description
 The kernel package contains the Linux kernel (vmlinuz), the core of any
 Linux operating system. The kernel handles the basic functions of the operating
@@ -1183,6 +1195,9 @@ fi
 %{?_cov_results_package}
 
 %changelog
+
+* Thu Dec 10 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.19-8.0.51.3
+- Fixes for XSA-544, XSA-545, XSA-546 and XSA-547
 
 * Mon Dec 07 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.19-8.0.51.2
 - Fix for CVE-2026-143152 (Potential remote memory corruption when using TCP Rx ZeroCopy)
