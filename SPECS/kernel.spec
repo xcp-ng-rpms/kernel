@@ -51,7 +51,7 @@
 Name: kernel
 License: GPLv2
 Version: %{usver}
-Release: cip%{cipver}.%{?xsrel}.1.0.kernelpreview.1%{?dist}
+Release: cip%{cipver}.%{?xsrel}.2.0.kernelpreview.1%{?dist}
 ExclusiveArch: x86_64
 ExclusiveOS: Linux
 Summary: The Linux kernel
@@ -845,6 +845,9 @@ Patch1031: tools-headers-UAPI-Sync-linux-const.h-with-the-kerne.patch
 # Remove extra localversion-st to avoid koji errors
 Patch1032: localversion-st-rm-to-avoid-conflicts-with-yum-s-rpm.patch
 
+# CVE-2026-143152
+Patch1033: tcp-do-not-coalesce-segments-after-FIN.patch
+
 %description
 The kernel package contains the Linux kernel (vmlinuz), the core of any
 Linux operating system. The kernel handles the basic functions of the operating
@@ -1217,6 +1220,12 @@ fi
 %{?_cov_results_package}
 
 %changelog
+
+* Thu Dec 10 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.325-cip137.8.0.51.2.0.kernelpreview.1
+- Sync with 4.19.19-8.0.51.2
+- *** Upstream changelog ***
+  * Mon Dec 07 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.19-8.0.51.2
+  - Fix for CVE-2026-143152 (Potential remote memory corruption when using TCP Rx ZeroCopy)
 
 * Thu Nov 26 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.325-cip137.8.0.51.1.0.kernelpreview.2
 - Enable Dell BIOS update kernel configuration (CONFIG_DELL_RBU=m)
