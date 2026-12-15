@@ -1,0 +1,74 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Paolo Abeni <pabeni@redhat.com>
+Date: Thu, 12 Sep 2019 12:02:42 +0200
+Subject: [PATCH] net/sched: fix race between deactivation and dequeue for
+ NOLOCK qdisc
+
+The test implemented by some_qdisc_is_busy() is somewhat loosy for
+NOLOCK qdisc, as we may hit the following scenario:
+
+CPU1						CPU2
+// in net_tx_action()
+clear_bit(__QDISC_STATE_SCHED...);
+						// in some_qdisc_is_busy()
+						val = (qdisc_is_running(q) ||
+						       test_bit(__QDISC_STATE_SCHED,
+								&q->state));
+						// here val is 0 but...
+qdisc_run(q)
+// ... CPU1 is going to run the qdisc next
+
+As a conseguence qdisc_run() in net_tx_action() can race with qdisc_reset()
+in dev_qdisc_reset(). Such race is not possible for !NOLOCK qdisc as
+both the above bit operations are under the root qdisc lock().
+
+After commit 021a17ed796b ("pfifo_fast: drop unneeded additional lock on dequeue")
+the race can cause use after free and/or null ptr dereference, but the root
+cause is likely older.
+
+This patch addresses the issue explicitly checking for deactivation under
+the seqlock for NOLOCK qdisc, so that the qdisc_run() in the critical
+scenario becomes a no-op.
+
+Note that the enqueue() op can still execute concurrently with dev_qdisc_reset(),
+but that is safe due to the skb_array() locking, and we can't avoid that
+for NOLOCK qdiscs.
+
+Fixes: 021a17ed796b ("pfifo_fast: drop unneeded additional lock on dequeue")
+Reported-by: Li Shuang <shuali@redhat.com>
+Reported-and-tested-by: Davide Caratti <dcaratti@redhat.com>
+Signed-off-by: Paolo Abeni <pabeni@redhat.com>
+Signed-off-by: David S. Miller <davem@davemloft.net>
+(cherry picked from commit d518d2ed8640c1cbbbb6f63939e3e65471817367)
+
+[DNT: cherry-pick onto 4.19 CIP conflicts:
+ - net/core/dev.c: the NOLOCK bypass path in __dev_xmit_skb() that this
+   hunk reworks was added by 28cff537ef2e ("net: sched: add empty status
+   flag for NOLOCK qdisc") and ba27b4cdaaa6 ("net: dev: introduce support
+   for sch BYPASS for lockless qdisc"), which are not in this tree (the
+   latter was reverted upstream). The existing DEACTIVATED check before
+   enqueue is kept; only the qdisc_run() change is taken.]
+
+Signed-off-by: Tu Dinh <ngoc-tu.dinh@vates.tech>
+---
+ include/net/pkt_sched.h | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/include/net/pkt_sched.h b/include/net/pkt_sched.h
+index 181950400ee0..fc41c3cc902f 100644
+--- a/include/net/pkt_sched.h
++++ b/include/net/pkt_sched.h
+@@ -119,7 +119,12 @@ void __qdisc_run(struct Qdisc *q);
+ static inline void qdisc_run(struct Qdisc *q)
+ {
+ 	if (qdisc_run_begin(q)) {
+-		__qdisc_run(q);
++		/* NOLOCK qdisc must check 'state' under the qdisc seqlock
++		 * to avoid racing with dev_qdisc_reset()
++		 */
++		if (!(q->flags & TCQ_F_NOLOCK) ||
++		    likely(!test_bit(__QDISC_STATE_DEACTIVATED, &q->state)))
++			__qdisc_run(q);
+ 		qdisc_run_end(q);
+ 	}
+ }

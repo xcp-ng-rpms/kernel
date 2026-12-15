@@ -51,7 +51,7 @@
 Name: kernel
 License: GPLv2
 Version: %{usver}
-Release: cip%{cipver}.%{?xsrel}.3.1.kernelpreview.1%{?dist}
+Release: cip%{cipver}.%{?xsrel}.3.2.kernelpreview.1%{?dist}
 ExclusiveArch: x86_64
 ExclusiveOS: Linux
 Summary: The Linux kernel
@@ -865,6 +865,23 @@ Patch1038: xen-gntdev-fix-deadlock-between-map-ioctl-and-mmap.patch
 Patch1039: xen-netback-move-removal-of-hotplug-status-to-the-ri.patch
 Patch1040: xen-swiotlb-relax-alignment-requirements.patch
 
+# GSO fixes
+Patch1041: net-gso-Forbid-IPv6-TSO-with-extensions-on-devices-w.patch
+Patch1042: net-mpls-error-out-if-inner-headers-are-not-set.patch
+Patch1043: net-correctly-handle-tunneled-traffic-on-IPV6_CSUM-G.patch
+Patch1044: net-extend-IPv6-exthdr-detection-of-tunneled-packets.patch
+
+# Stuck qdisc fixes
+Patch1045: net-sched-fix-race-between-deactivation-and-dequeue-.patch
+Patch1046: net-sched-fix-packet-stuck-problem-for-lockless-qdis.patch
+Patch1047: net-sched-fix-tx-action-rescheduling-issue-during-de.patch
+Patch1048: net-sched-fix-tx-action-reschedule-issue-with-stoppe.patch
+Patch1049: net-sched-add-barrier-to-ensure-correct-ordering-for.patch
+Patch1050: net-sched-fix-lockdep_set_class-typo-error-for-sch-s.patch
+Patch1051: net-sched-fixed-barrier-to-prevent-skbuff-sticking-i.patch
+Patch1052: net-sched-add-barrier-to-fix-packet-stuck-problem-fo.patch
+Patch1053: net-sched-avoid-qdisc_reset_all_tx_gt-vs-dequeue-rac.patch
+
 %description
 The kernel package contains the Linux kernel (vmlinuz), the core of any
 Linux operating system. The kernel handles the basic functions of the operating
@@ -1237,6 +1254,11 @@ fi
 %{?_cov_results_package}
 
 %changelog
+
+* Wed Dec 16 2026 Tu Dinh <ngoc-tu.dinh@vates.tech> - 4.19.325-cip137.8.0.51.3.2.kernelpreview.1
+- Add GSO fix for NDISTest OffloadLSO
+- Fix packet stuck problem for lockless qdisc
+- Fix CVE-2025-39770, CVE-2026-43057, CVE-2026-98852
 
 * Tue Dec 15 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.325-cip137.8.0.51.3.1.kernelpreview.1
 - Fix regression in xen-netback potentially preventing the backend to reconnect to the frontend.
