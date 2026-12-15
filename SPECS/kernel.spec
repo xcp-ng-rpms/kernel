@@ -51,7 +51,7 @@
 Name: kernel
 License: GPLv2
 Version: %{usver}
-Release: cip%{cipver}.%{?xsrel}.3.0.kernelpreview.1%{?dist}
+Release: cip%{cipver}.%{?xsrel}.3.1.kernelpreview.1%{?dist}
 ExclusiveArch: x86_64
 ExclusiveOS: Linux
 Summary: The Linux kernel
@@ -860,6 +860,11 @@ Patch1036: xen-netback-serialise-multicast-filter-list-updates-.patch
 # XSA-547
 Patch1037: xen-netback-reset-the-hash-configuration-when-the-co.patch
 
+# Fixes for regressions in CIP kernel due to missing iterative backports
+Patch1038: xen-gntdev-fix-deadlock-between-map-ioctl-and-mmap.patch
+Patch1039: xen-netback-move-removal-of-hotplug-status-to-the-ri.patch
+Patch1040: xen-swiotlb-relax-alignment-requirements.patch
+
 %description
 The kernel package contains the Linux kernel (vmlinuz), the core of any
 Linux operating system. The kernel handles the basic functions of the operating
@@ -1232,6 +1237,11 @@ fi
 %{?_cov_results_package}
 
 %changelog
+
+* Tue Dec 15 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.325-cip137.8.0.51.3.1.kernelpreview.1
+- Fix regression in xen-netback potentially preventing the backend to reconnect to the frontend.
+- Fix deadlock in the gntdev driver during fault in mmap.
+- Fix too strict alignment requirements in the swiotlb when mapping a buffer for DMA.
 
 * Mon Dec 14 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.325-cip137.8.0.51.3.0.kernelpreview.1
 - Sync with 4.19.19-8.0.51.3
