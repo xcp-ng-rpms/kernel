@@ -51,7 +51,7 @@
 Name: kernel
 License: GPLv2
 Version: %{usver}
-Release: cip%{cipver}.%{?xsrel}.2.0.kernelpreview.1%{?dist}
+Release: cip%{cipver}.%{?xsrel}.3.0.kernelpreview.1%{?dist}
 ExclusiveArch: x86_64
 ExclusiveOS: Linux
 Summary: The Linux kernel
@@ -848,6 +848,18 @@ Patch1032: localversion-st-rm-to-avoid-conflicts-with-yum-s-rpm.patch
 # CVE-2026-143152
 Patch1033: tcp-do-not-coalesce-segments-after-FIN.patch
 
+# XSA-544
+Patch1034: xen-blkback-avoid-freeing-xenbus-device-before-end-o.patch
+
+# XSA-545
+Patch1035: xen-pciback-fix-config-space-access-validation.patch
+
+# XSA-546
+Patch1036: xen-netback-serialise-multicast-filter-list-updates-.patch
+
+# XSA-547
+Patch1037: xen-netback-reset-the-hash-configuration-when-the-co.patch
+
 %description
 The kernel package contains the Linux kernel (vmlinuz), the core of any
 Linux operating system. The kernel handles the basic functions of the operating
@@ -1220,6 +1232,12 @@ fi
 %{?_cov_results_package}
 
 %changelog
+
+* Mon Dec 14 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.325-cip137.8.0.51.3.0.kernelpreview.1
+- Sync with 4.19.19-8.0.51.3
+- *** Upstream changelog ***
+  * Thu Dec 10 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.19-8.0.51.3
+  - Fixes for XSA-544, XSA-545, XSA-546 and XSA-547
 
 * Thu Dec 10 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.325-cip137.8.0.51.2.0.kernelpreview.1
 - Sync with 4.19.19-8.0.51.2
