@@ -51,7 +51,7 @@
 Name: kernel
 License: GPLv2
 Version: %{usver}
-Release: cip%{cipver}.%{?xsrel}.3.1.kernelpreview.1%{?dist}
+Release: cip%{cipver}.%{?xsrel}.3.2.kernelpreview.1%{?dist}
 ExclusiveArch: x86_64
 ExclusiveOS: Linux
 Summary: The Linux kernel
@@ -864,6 +864,9 @@ Patch1037: xen-netback-reset-the-hash-configuration-when-the-co.patch
 Patch1038: xen-gntdev-fix-deadlock-between-map-ioctl-and-mmap.patch
 Patch1039: xen-netback-move-removal-of-hotplug-status-to-the-ri.patch
 Patch1040: xen-swiotlb-relax-alignment-requirements.patch
+Patch1041: net-mpls-error-out-if-inner-headers-are-not-set.patch
+Patch1042: net-gso-Forbid-IPv6-TSO-with-extensions-on-devices-w.patch
+Patch1043: net-correctly-handle-tunneled-traffic-on-IPV6_CSUM-G.patch
 
 %description
 The kernel package contains the Linux kernel (vmlinuz), the core of any
@@ -1237,6 +1240,10 @@ fi
 %{?_cov_results_package}
 
 %changelog
+
+* Wed Dec 16 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.325-cip137.8.0.51.3.2.kernelpreview.1
+- Fix TSO with IPv6 extension headers on devices only supporting IPv6 checksum offload (e.g. GREoIPv6 tunnels).
+- Fix MPLS GSO on packets without inner headers set.
 
 * Tue Dec 15 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.325-cip137.8.0.51.3.1.kernelpreview.1
 - Fix regression in xen-netback potentially preventing the backend to reconnect to the frontend.
