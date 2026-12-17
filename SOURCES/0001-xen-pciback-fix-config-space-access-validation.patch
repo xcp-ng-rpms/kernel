@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From dfcc1c2997bae07570f819a21d1a6cf4c904e955 Mon Sep 17 00:00:00 2001
 From: Juergen Gross <jgross@suse.com>
 Date: Fri, 4 Dec 2026 15:34:43 +0100
 Subject: [PATCH] xen/pciback: fix config space access validation
@@ -13,6 +13,7 @@ Fixes: 30edc14bf39a ("xen/pciback: xen pci backend driver.")
 Reported-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
 Signed-off-by: Juergen Gross <jgross@suse.com>
 Reviewed-by: Jan Beulich <jbeulich@suse.com>
+(cherry picked from commit dfcc1c2997bae07570f819a21d1a6cf4c904e955)
 ---
  drivers/xen/xen-pciback/conf_space.c | 15 ++++++++-------
  1 file changed, 8 insertions(+), 7 deletions(-)
@@ -58,3 +59,6 @@ index 60111719b01f..866890dfb6e4 100644
  		return XEN_PCI_ERR_invalid_offset;
  
  	list_for_each_entry(cfg_entry, &dev_data->config_fields, list) {
+-- 
+2.53.0
+

@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From eefd1a52182c4b44dfff3eaaf2b987bbf25ca23d Mon Sep 17 00:00:00 2001
 From: Jiwoo Kim <arpe1618@gmail.com>
 Date: Fri, 4 Dec 2026 16:08:22 +0100
 Subject: [PATCH] xen-netback: serialise multicast filter list updates across
@@ -29,11 +29,8 @@ Fixes: 210c34dcd8d9 ("xen-netback: add support for multicast control")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
 Reviewed-by: Juergen Gross <jgross@suse.com>
-Signed-off-by: Juergen Gross <jgross@suse.com>
-
-[Quentin: Backport to v4.19.19 from xsa546-linux.patch:
-- drivers/net/xen-netback/netback.c: use explicit spin_lock()/spin_unlock()
-instead of guard(spinlock) as include/linux/cleanup.h does not exist in v4.19.]
+[ Use explicit spin_lock()/spin_unlock(); 4.19 has no guard(). ]
+(cherry picked from commit eefd1a52182c4b44dfff3eaaf2b987bbf25ca23d)
 ---
  drivers/net/xen-netback/common.h    |  1 +
  drivers/net/xen-netback/interface.c |  1 +
@@ -53,7 +50,7 @@ index 58d7ee16dec0..83c6f4fedcdb 100644
  	/* Frontend feature information. */
  	int gso_mask;
 diff --git a/drivers/net/xen-netback/interface.c b/drivers/net/xen-netback/interface.c
-index 52b224850786..6aa3ca344901 100644
+index d57f3fa96512..f0362deb35e4 100644
 --- a/drivers/net/xen-netback/interface.c
 +++ b/drivers/net/xen-netback/interface.c
 @@ -530,6 +530,7 @@ struct xenvif *xenvif_alloc(struct device *parent, domid_t domid,
@@ -137,3 +134,6 @@ index eed10337c96d..3f581bd124d8 100644
  }
  
  bool xenvif_mcast_match(struct xenvif *vif, const u8 *addr)
+-- 
+2.53.0
+
