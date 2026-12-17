@@ -13,6 +13,8 @@ Fixes: 30edc14bf39a ("xen/pciback: xen pci backend driver.")
 Reported-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
 Signed-off-by: Juergen Gross <jgross@suse.com>
 Reviewed-by: Jan Beulich <jbeulich@suse.com>
+(cherry picked from commit dfcc1c2997bae07570f819a21d1a6cf4c904e955)
+(cherry picked from commit a7f1d00f32a8da88462d8359145990258d5c0dcf)
 ---
  drivers/xen/xen-pciback/conf_space.c | 15 ++++++++-------
  1 file changed, 8 insertions(+), 7 deletions(-)
