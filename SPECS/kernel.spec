@@ -1,7 +1,7 @@
 %global package_speccommit ab0ac59fd53959995355c0cc3d845e75e7d60f94
 %global usver 4.19.325
 %global cipver 137
-%global xsver 8.0.51
+%global xsver 8.0.52
 %global xsrel %{xsver}%{?xscount}%{?xshash}
 # This allows git-import-srpm to stitch the history when importing the
 # sources into a repository.  The package_srccommit is a reference pointing
@@ -51,7 +51,7 @@
 Name: kernel
 License: GPLv2
 Version: %{usver}
-Release: cip%{cipver}.%{?xsrel}.3.2.kernelpreview.1%{?dist}
+Release: cip%{cipver}.%{?xsrel}.1.0.kernelpreview.1%{?dist}
 ExclusiveArch: x86_64
 ExclusiveOS: Linux
 Summary: The Linux kernel
@@ -596,187 +596,193 @@ Patch475: crypto-af_alg-Fix-incorrect-boolean-values-in-af_alg.patch
 # Patch479: f1529ec771e4 ("net/xen-netback: prevent UAF in xenvif_flush_hash()")
 Patch480: rcu-Add-a-hlist_nulls_unhashed_lockless-function.patch
 Patch481: inet-reject-unhashed-sockets-during-established-look.patch
-Patch482: nvme-fabrics-reject-I-O-to-offline-device.patch
-Patch483: Add-shadow-variables-support-from-kpatch.patch
-# Patch484: 9039eb22f995 ("xen/xenbus: Allow watches discard events before queueing")
-# Patch485: 3a36e4af694a ("xen/xenbus: Add 'will_handle' callback support in xenbus_watch_path()")
-# Patch486: b88c52d02e16 ("xen/xenbus/xen_bus_type: Support will_handle watch callback")
-# Patch487: 85597c4369c9 ("xen/xenbus: Count pending messages for each watch")
-# Patch488: be19047894c3 ("xenbus/xenbus_backend: Disallow pending watch messages")
-# Patch489: 47eb291ba65b ("xen/xenbus: Fix granting of vmalloc'd memory")
-# Patch490: b9b75a460076 ("xen-blkfront: switch kcalloc to kvcalloc for large array allocation")
-# Patch491: 041497b65eb0 ("xen/blkfront: Adjust indentation in xlvbd_alloc_gendisk")
-# Patch492: 5f547e7cbd84 ("xen/blkfront: fix memory allocation flags in blkfront_setup_indirect()")
-# Patch493: a4af550350cc ("xen-blkfront: allow discard-* nodes to be optional")
-# Patch494: dcbfd3f13b13 ("xen: sync include/xen/interface/io/ring.h with Xen's newest version")
-# Patch495: b647c449f166 ("xen/blkfront: read response from backend only once")
-# Patch496: 80baa77511ee ("xen/blkfront: don't take local copy of a request from the ring page")
-# Patch497: f89a05402f74 ("xen/blkfront: don't trust the backend response data blindly")
-# Patch498: 269d7124bcfa ("xen/blkfront: harden blkfront against event channel storms")
-# Patch499: 47288968eebd ("xen-netfront: do not assume sk_buff_head list is empty in error handling")
-# Patch500: a1afd826e549 ("xen-netfront: do not use ~0U as error return value for xennet_fill_frags()")
-# Patch501: 4b635fc2b349 ("xen-netfront: fix potential deadlock in xennet_remove()")
-# Patch502: 274c04221d91 ("xen/netfront: stop tx queues during live migration")
-# Patch503: e7d1024f5b19 ("xen/netfront: read response from backend only once")
-# Patch504: 26509bb5dd2f ("xen/netfront: don't read data from request on the ring page")
-# Patch505: e52c0efbd23c ("xen/netfront: disentangle tx_skb_freelist")
-# Patch506: e4e01b0e4b7f ("xen/netfront: don't trust the backend response data blindly")
-# Patch507: 3559ca594f15 ("xen/netfront: harden netfront against event channel storms")
-# Patch508: 198cdc287769 ("xen/netfront: destroy queues before real_num_tx_queues is zeroed")
-# Patch509: 9699f7a70eb8 ("pvcalls-front: read all data before closing the connection")
-# Patch510: 81b8519de1b4 ("pvcalls-front: don't try to free unallocated rings")
-# Patch511: 05ac8a683962 ("pvcalls-front: properly allocate sk")
-# Patch512: 06b919a51772 ("pvcalls-front: Avoid get_free_pages(GFP_KERNEL) under spinlock")
-# Patch513: 642e26628cf9 ("pvcalls-front: fix potential null dereference")
-# Patch514: 66f33b2bd2d8 ("xen/pvcalls: Remove set but not used variable")
-# Patch515: 36a2e9bf242b ("pvcalls-front: don't return error when the ring is full")
-# Patch516: 8d521d960aef ("xen/xenbus: don't let xenbus_grant_ring() remove grants in error case")
-# Patch517: 17659846fe33 ("xen/grant-table: add gnttab_try_end_foreign_access()")
-# Patch518: 423a3a50dce9 ("xen/blkfront: don't use gnttab_query_foreign_access() for mapped status")
-# Patch519: 927e4eb8ddf4 ("xen/netfront: don't use gnttab_query_foreign_access() for mapped status")
-# Patch520: 62a696c15cfc ("xen/scsifront: don't use gnttab_query_foreign_access() for mapped status")
-# Patch521: fbc57368ea52 ("xen/gntalloc: don't use gnttab_query_foreign_access()")
-# Patch522: c900f34fc134 ("xen: remove gnttab_query_foreign_access()")
-# Patch523: 2466bed361f3 ("xen/9p: use alloc/free_pages_exact()")
-# Patch524: f85d03f0f482 ("xen/pvcalls: use alloc/free_pages_exact()")
-# Patch525: 92dc0e4a2196 ("xen/gnttab: fix gnttab_end_foreign_access() without page specified")
-# Patch526: c307029d811e ("xen/netfront: react properly to failing gnttab_end_foreign_access_ref()")
-# Patch527: f4a1391185e3 ("xen/blkfront: fix leaking data in shared pages")
-# Patch528: 3650ac3218c1 ("xen/netfront: fix leaking data in shared pages")
-# Patch529: 4b67d8e42dbb ("xen/netfront: force data bouncing when backend is untrusted")
-# Patch530: 981de55fb6b5 ("xen/blkfront: force data bouncing when backend is untrusted")
-# Patch531: 44dfdecc288b ("xen/netback: Ensure protocol headers don't fall in the non-linear area")
-# Patch532: d3e1b6151d5d ("xen/netback: don't call kfree_skb() with interrupts disabled")
-Patch533: xen-netback-remove-unused-variables-pending_idx-and-.patch
-# Patch534: e14369897067 ("xen/netback: don't do grant copy across page boundary")
-Patch535: xen-netback-remove-not-needed-test-in-xenvif_tx_buil.patch
-# Patch536: a5353cdecd9b ("xen/netback: use same error messages for same errors")
-# Patch537: 11e6919ae028 ("xen/netback: Fix buffer overrun triggered by unusual packet")
-# Patch538: 3fdf2be9089b ("xen/events: replace evtchn_rwlock with RCU")
-# Patch539: 5bb8270789c8 ("xen-netback: don't produce zero-size SKB frags")
-Patch540: xen-netback-Fix-UAF-when-reading-statistics-data.patch
-Patch541: xen-netback-defer-xenvif_mcast_addr_list_free.patch
-Patch542: xen-blkback-Avoid-UAF-when-reading-I-O-statistics.patch
-Patch543: xen-netback-Fix-XenBus-connection-failure-cleanup.patch
-Patch544: kbuild-AFTER_LINK.patch
-Patch545: expose-xsversion.patch
-Patch546: blktap2.patch
-Patch547: Write-each-kthread-s-pid-into-xenstore-so-that-it-ca.patch
-Patch548: Several-order-4-5-allocations-are-required-when-sett.patch
-Patch549: disable-EFI-Properties-table-for-Xen.patch
-Patch550: net-Do-not-scrub-ignore_df-within-the-same-name-spac.patch
-Patch551: enable-fragmention-gre-packets.patch
-Patch552: CA-285778-emulex-nic-ip-hdr-len.patch
-Patch553: cifs-Change-the-default-value-SecFlags-to-0x83.patch
-Patch554: call-kexec-before-offlining-noncrashing-cpus.patch
-Patch555: The-CFQ-IO-scheduler-has-the-concept-of-an-idle-IO-s.patch
-Patch556: pvsproxy-uses-an-XFS-filesystem-on-top-of-a-blktap-d.patch
-# Patch557: 694ec54b7826 ("scsi: libfc: Handling of extra kref")
-Patch558: Don-t-select-PINCTRL.patch
-Patch559: Add-50G-100G-200G-ethtool-link-modes.patch
-Patch560: dma-add-dma_get_required_mask_from_max_pfn.patch
-Patch561: x86-xen-correct-dma_get_required_mask-for-Xen-PV-gue.patch
-Patch562: map-1MiB-1-1.patch
-Patch563: If-the-host-has-more-CPUs-than-the-kernel-is-compile.patch
-Patch564: dom0-detects-the-presence-of-the-ACPI-PM-timer-but-c.patch
-Patch565: With-many-VMs-it-is-possible-to-hit-the-IRQ-descript.patch
-Patch566: xen-balloon-hotplug-select-HOLES_IN_ZONE.patch
-Patch567: pci-export-pci_probe_reset_function.patch
-Patch568: xen-pciback-provide-a-reset-sysfs-file-to-try-harder.patch
-Patch569: Guests-can-potentially-disable-cause-the-PCI-device-.patch
-Patch570: pciback-mask-root-port-comp-timeout.patch
-Patch571: Some-devices-advertise-FLReset-but-do-not-support-it.patch
-Patch572: Revert-PCI-Probe-for-device-reset-support-during-enu.patch
-Patch573: CA-135938-nfs-disconnect-on-rpc-retry.patch
-Patch574: sunrpc-force-disconnect-on-connection-timeout.patch
-Patch575: nfs_access_get_cached-may-call-__nfs_revalidate_inod.patch
-Patch576: bonding-balance-slb.patch
-Patch577: bridge-lock-fdb-after-garp.patch
-Patch578: CP-13181-net-openvswitch-add-dropping-of-fip-and-lld.patch
-Patch579: xen-ioemu-inject-msi.patch
-Patch580: pv-iommu-support.patch
-Patch581: Reserve-the-crashkernel-region-in-the-E820.-This-pre.patch
-Patch582: xen-swiotlb-rework-early-repeat-code.patch
-Patch583: CA-433052-xen-swiotlb-Check-the-segment-boundary-in-.patch
-Patch584: arch-x86-xen-add-infrastruction-in-xen-to-support-gv.patch
-Patch585: drm-i915-gvt-write-guest-ppgtt-entry-for-xengt-suppo.patch
-Patch586: drm-i915-xengt-xengt-moudule-initial-files.patch
-Patch587: drm-i915-xengt-check-on_destroy-on-pfn_to_mfn.patch
-Patch588: arch-x86-xen-Import-x4.9-interface-for-ioreq.patch
-Patch589: i915-gvt-xengt.c-Use-new-dm_op-instead-of-hvm_op.patch
-Patch590: i915-gvt-xengt.c-New-interface-to-write-protect-PPGT.patch
-Patch591: i915-gvt-xengt.c-Select-vgpu-type-according-to-low_g.patch
-Patch592: drm-i915-gvt-Don-t-output-error-message-when-DomU-ma.patch
-Patch593: drm-i915-gvt-xengt-Correctly-get-low-mem-max-gfn.patch
-Patch594: drm-i915-gvt-Fix-dom0-call-trace-at-shutdown-or-rebo.patch
-Patch595: hvm-dm_op.h-Sync-dm_op-interface-to-xen-4.9-release.patch
-Patch596: drm-i915-gvt-Apply-g2h-adjust-for-GTT-mmio-access.patch
-Patch597: drm-i915-gvt-Apply-g2h-adjustment-during-fence-mmio-.patch
-Patch598: drm-i915-gvt-Patch-the-gma-in-gpu-commands-during-co.patch
-Patch599: drm-i915-gvt-Retrieve-the-guest-gm-base-address-from.patch
-Patch600: drm-i915-gvt-Align-the-guest-gm-aperture-start-offse.patch
-Patch601: drm-i915-gvt-Add-support-to-new-VFIO-subregion-VFIO_.patch
-Patch602: drm-i915-gvt-Implement-vGPU-status-save-and-restore-.patch
-Patch603: vfio-Implement-new-Ioctl-VFIO_IOMMU_GET_DIRTY_BITMAP.patch
-Patch604: drm-i915-gvt-Add-dev-node-for-vGPU-state-save-restor.patch
-Patch605: drm-i915-gvt-Add-interface-to-control-the-vGPU-runni.patch
-Patch606: drm-i915-gvt-Modify-the-vGPU-save-restore-logic-for-.patch
-Patch607: drm-i915-gvt-Add-log-dirty-support-for-XENGT-migrati.patch
-Patch608: drm-i915-gvt-xengt-Add-iosrv_enabled-to-track-iosrv-.patch
-Patch609: drm-i915-gvt-Add-xengt-ppgtt-write-handler.patch
-Patch610: drm-i915-gvt-xengt-Impliment-mpt-dma_map-unmap_guest.patch
-Patch611: drm-i915-gvt-introduce-a-new-VFIO-region-for-vfio-de.patch
-Patch612: drm-i915-gvt-change-the-return-value-of-opregion-acc.patch
-Patch613: drm-i915-gvt-Rebase-the-code-to-gvt-staging-for-live.patch
-Patch614: drm-i915-gvt-Apply-g2h-adjustment-to-buffer-start-gm.patch
-Patch615: drm-i915-gvt-Fix-xengt-opregion-handling-in-migratio.patch
-Patch616: drm-i915-gvt-XenGT-migration-optimize.patch
-Patch617: drm-i915-gvt-Add-vgpu-execlist-info-into-migration-d.patch
-Patch618: drm-i915-gvt-Emulate-ring-mode-register-restore-for-.patch
-Patch619: drm-i915-gvt-Use-copy_to_user-to-return-opregion.patch
-Patch620: drm-i915-gvt-Expose-opregion-in-vgpu-open.patch
-Patch621: drm-i915-gvt-xengt-Don-t-shutdown-vm-at-ioreq-failur.patch
-Patch622: drm-i915-gvt-Emulate-hw-status-page-address-register.patch
-Patch623: drm-i915-gvt-migration-copy-vregs-on-vreg-load.patch
-Patch624: drm-i915-gvt-Fix-a-command-corruption-caused-by-live.patch
-Patch625: drm-i915-gvt-update-force-to-nonpriv-register-whitel.patch
-Patch626: drm-i915-gvt-xengt-Fix-xengt-instance-destroy-error.patch
-Patch627: drm-i915-gvt-invalidate-old-ggtt-page-when-update-gg.patch
-Patch628: drm-i915-gvt-support-inconsecutive-partial-gtt-entry.patch
-Patch629: set-XENMEM_get_mfn_from_pfn-hypercall-number.patch
-Patch630: gvt-enforce-primary-class-id.patch
-Patch631: gvt-use-xs-vgpu-type.patch
-Patch632: xengt-pviommu-basic.patch
-Patch633: xengt-pviommu-unmap.patch
-Patch634: get_domctl_interface_version.patch
-Patch635: xengt-fix-shutdown-failures.patch
-Patch636: xengt-i915-gem-vgtbuffer.patch
-Patch637: xengt-gtt-2m-alignment.patch
-Patch638: THIS-PATCH-IS-NOT-INTENDED-TO-BE-UPSTREAMED-IT-HAS-O.patch
-Patch639: The-current-implementation-of-idle_cpu-only-consider.patch
-Patch640: default-xen-swiotlb-size-128MiB.patch
-Patch641: On-a-16-node-virtual-cluster-with-e1000-NICs-joining.patch
-Patch642: CA-430722-dlm-bound-TCP-failure-detection-with-TCP_U.patch
-Patch643: Add-some-randomisation-to-the-GFS2-resource-group-al.patch
-Patch644: When-under-heavy-I-O-load-from-two-or-more-hosts-the.patch
-Patch645: Look-for-inconsistencies-in-sweep_bh_for_rgrps.patch
-Patch646: Fixing-a-GFS2-deadlock-requires-changing-struct-ioma.patch
-Patch647: Add-auxiliary-bus-support.patch
-Patch648: driver-core-auxiliary-bus-move-slab.h-from-include-f.patch
-Patch649: driver-core-auxiliary-bus-make-remove-function-retur.patch
-Patch650: driver-core-auxiliary-bus-minor-coding-style-tweaks.patch
-Patch651: driver-core-auxiliary-bus-Fix-auxiliary-bus-shutdown.patch
-Patch652: driver-core-auxiliary-bus-Fix-calling-stage-for-auxi.patch
-Patch653: driver-core-auxiliary-bus-Remove-unneeded-module-bit.patch
-Patch654: driver-core-auxiliary-bus-Fix-memory-leak-when-drive.patch
-Patch655: Documentation-auxiliary_bus-Clarify-auxiliary_device.patch
-Patch656: Documentation-auxiliary_bus-Clarify-__auxiliary_driv.patch
-Patch657: Documentation-auxiliary_bus-Clarify-the-release-of-d.patch
-Patch658: Documentation-auxiliary_bus-Move-the-text-into-the-c.patch
-Patch659: CP-41018-Make-CONFIG_AUXILIARY_BUS-y-work.patch
-Patch660: SDEV_EVT_LUN_CHANGE_REPORTED-events-should-only-be-r.patch
-Patch661: XSI-2150-Avoid-deadlocks-on-NFS-spinlocks.patch
-# Patch662: ("abi-version") ; removed as we are actually changing the kABI now
+Patch482: netfilter-nf_conntrack-avoid-truncating-IPv6-nexthdr.patch
+Patch483: tcp-Fix-the-SO_REUSEPORT-bind-cache-admitting-a-conf.patch
+Patch484: nvme-fabrics-reject-I-O-to-offline-device.patch
+Patch485: Add-shadow-variables-support-from-kpatch.patch
+# Patch486: 9039eb22f995 ("xen/xenbus: Allow watches discard events before queueing")
+# Patch487: 3a36e4af694a ("xen/xenbus: Add 'will_handle' callback support in xenbus_watch_path()")
+# Patch488: b88c52d02e16 ("xen/xenbus/xen_bus_type: Support will_handle watch callback")
+# Patch489: 85597c4369c9 ("xen/xenbus: Count pending messages for each watch")
+# Patch490: be19047894c3 ("xenbus/xenbus_backend: Disallow pending watch messages")
+# Patch491: 47eb291ba65b ("xen/xenbus: Fix granting of vmalloc'd memory")
+# Patch492: b9b75a460076 ("xen-blkfront: switch kcalloc to kvcalloc for large array allocation")
+# Patch493: 041497b65eb0 ("xen/blkfront: Adjust indentation in xlvbd_alloc_gendisk")
+# Patch494: 5f547e7cbd84 ("xen/blkfront: fix memory allocation flags in blkfront_setup_indirect()")
+# Patch495: a4af550350cc ("xen-blkfront: allow discard-* nodes to be optional")
+# Patch496: dcbfd3f13b13 ("xen: sync include/xen/interface/io/ring.h with Xen's newest version")
+# Patch497: b647c449f166 ("xen/blkfront: read response from backend only once")
+# Patch498: 80baa77511ee ("xen/blkfront: don't take local copy of a request from the ring page")
+# Patch499: f89a05402f74 ("xen/blkfront: don't trust the backend response data blindly")
+# Patch500: 269d7124bcfa ("xen/blkfront: harden blkfront against event channel storms")
+# Patch501: 47288968eebd ("xen-netfront: do not assume sk_buff_head list is empty in error handling")
+# Patch502: a1afd826e549 ("xen-netfront: do not use ~0U as error return value for xennet_fill_frags()")
+# Patch503: 4b635fc2b349 ("xen-netfront: fix potential deadlock in xennet_remove()")
+# Patch504: 274c04221d91 ("xen/netfront: stop tx queues during live migration")
+# Patch505: e7d1024f5b19 ("xen/netfront: read response from backend only once")
+# Patch506: 26509bb5dd2f ("xen/netfront: don't read data from request on the ring page")
+# Patch507: e52c0efbd23c ("xen/netfront: disentangle tx_skb_freelist")
+# Patch508: e4e01b0e4b7f ("xen/netfront: don't trust the backend response data blindly")
+# Patch509: 3559ca594f15 ("xen/netfront: harden netfront against event channel storms")
+# Patch510: 198cdc287769 ("xen/netfront: destroy queues before real_num_tx_queues is zeroed")
+# Patch511: 9699f7a70eb8 ("pvcalls-front: read all data before closing the connection")
+# Patch512: 81b8519de1b4 ("pvcalls-front: don't try to free unallocated rings")
+# Patch513: 05ac8a683962 ("pvcalls-front: properly allocate sk")
+# Patch514: 06b919a51772 ("pvcalls-front: Avoid get_free_pages(GFP_KERNEL) under spinlock")
+# Patch515: 642e26628cf9 ("pvcalls-front: fix potential null dereference")
+# Patch516: 66f33b2bd2d8 ("xen/pvcalls: Remove set but not used variable")
+# Patch517: 36a2e9bf242b ("pvcalls-front: don't return error when the ring is full")
+# Patch518: 8d521d960aef ("xen/xenbus: don't let xenbus_grant_ring() remove grants in error case")
+# Patch519: 17659846fe33 ("xen/grant-table: add gnttab_try_end_foreign_access()")
+# Patch520: 423a3a50dce9 ("xen/blkfront: don't use gnttab_query_foreign_access() for mapped status")
+# Patch521: 927e4eb8ddf4 ("xen/netfront: don't use gnttab_query_foreign_access() for mapped status")
+# Patch522: 62a696c15cfc ("xen/scsifront: don't use gnttab_query_foreign_access() for mapped status")
+# Patch523: fbc57368ea52 ("xen/gntalloc: don't use gnttab_query_foreign_access()")
+# Patch524: c900f34fc134 ("xen: remove gnttab_query_foreign_access()")
+# Patch525: 2466bed361f3 ("xen/9p: use alloc/free_pages_exact()")
+# Patch526: f85d03f0f482 ("xen/pvcalls: use alloc/free_pages_exact()")
+# Patch527: 92dc0e4a2196 ("xen/gnttab: fix gnttab_end_foreign_access() without page specified")
+# Patch528: c307029d811e ("xen/netfront: react properly to failing gnttab_end_foreign_access_ref()")
+# Patch529: f4a1391185e3 ("xen/blkfront: fix leaking data in shared pages")
+# Patch530: 3650ac3218c1 ("xen/netfront: fix leaking data in shared pages")
+# Patch531: 4b67d8e42dbb ("xen/netfront: force data bouncing when backend is untrusted")
+# Patch532: 981de55fb6b5 ("xen/blkfront: force data bouncing when backend is untrusted")
+# Patch533: 44dfdecc288b ("xen/netback: Ensure protocol headers don't fall in the non-linear area")
+# Patch534: d3e1b6151d5d ("xen/netback: don't call kfree_skb() with interrupts disabled")
+Patch535: xen-netback-remove-unused-variables-pending_idx-and-.patch
+# Patch536: e14369897067 ("xen/netback: don't do grant copy across page boundary")
+Patch537: xen-netback-remove-not-needed-test-in-xenvif_tx_buil.patch
+# Patch538: a5353cdecd9b ("xen/netback: use same error messages for same errors")
+# Patch539: 11e6919ae028 ("xen/netback: Fix buffer overrun triggered by unusual packet")
+# Patch540: 3fdf2be9089b ("xen/events: replace evtchn_rwlock with RCU")
+# Patch541: 5bb8270789c8 ("xen-netback: don't produce zero-size SKB frags")
+Patch542: xen-netback-Fix-UAF-when-reading-statistics-data.patch
+Patch543: xen-netback-defer-xenvif_mcast_addr_list_free.patch
+Patch544: xen-blkback-Avoid-UAF-when-reading-I-O-statistics.patch
+Patch545: xen-netback-Fix-XenBus-connection-failure-cleanup.patch
+Patch546: xen-blkback-avoid-freeing-xenbus-device-before-end-o.patch
+Patch547: xen-pciback-fix-config-space-access-validation.patch
+Patch548: xen-netback-serialise-multicast-filter-list-updates-.patch
+Patch549: xen-netback-reset-the-hash-configuration-when-the-co.patch
+Patch550: kbuild-AFTER_LINK.patch
+Patch551: expose-xsversion.patch
+Patch552: blktap2.patch
+Patch553: Write-each-kthread-s-pid-into-xenstore-so-that-it-ca.patch
+Patch554: Several-order-4-5-allocations-are-required-when-sett.patch
+Patch555: disable-EFI-Properties-table-for-Xen.patch
+Patch556: net-Do-not-scrub-ignore_df-within-the-same-name-spac.patch
+Patch557: enable-fragmention-gre-packets.patch
+Patch558: CA-285778-emulex-nic-ip-hdr-len.patch
+Patch559: cifs-Change-the-default-value-SecFlags-to-0x83.patch
+Patch560: call-kexec-before-offlining-noncrashing-cpus.patch
+Patch561: The-CFQ-IO-scheduler-has-the-concept-of-an-idle-IO-s.patch
+Patch562: pvsproxy-uses-an-XFS-filesystem-on-top-of-a-blktap-d.patch
+# Patch563: TODO ("scsi: libfc: drop extra rport reference in fc_rport_create()")
+Patch564: Don-t-select-PINCTRL.patch
+Patch565: Add-50G-100G-200G-ethtool-link-modes.patch
+Patch566: dma-add-dma_get_required_mask_from_max_pfn.patch
+Patch567: x86-xen-correct-dma_get_required_mask-for-Xen-PV-gue.patch
+Patch568: map-1MiB-1-1.patch
+Patch569: If-the-host-has-more-CPUs-than-the-kernel-is-compile.patch
+Patch570: dom0-detects-the-presence-of-the-ACPI-PM-timer-but-c.patch
+Patch571: With-many-VMs-it-is-possible-to-hit-the-IRQ-descript.patch
+Patch572: xen-balloon-hotplug-select-HOLES_IN_ZONE.patch
+Patch573: pci-export-pci_probe_reset_function.patch
+Patch574: xen-pciback-provide-a-reset-sysfs-file-to-try-harder.patch
+Patch575: Guests-can-potentially-disable-cause-the-PCI-device-.patch
+Patch576: pciback-mask-root-port-comp-timeout.patch
+Patch577: Some-devices-advertise-FLReset-but-do-not-support-it.patch
+Patch578: Revert-PCI-Probe-for-device-reset-support-during-enu.patch
+Patch579: CA-135938-nfs-disconnect-on-rpc-retry.patch
+Patch580: sunrpc-force-disconnect-on-connection-timeout.patch
+Patch581: nfs_access_get_cached-may-call-__nfs_revalidate_inod.patch
+Patch582: bonding-balance-slb.patch
+Patch583: bridge-lock-fdb-after-garp.patch
+Patch584: CP-13181-net-openvswitch-add-dropping-of-fip-and-lld.patch
+Patch585: xen-ioemu-inject-msi.patch
+Patch586: pv-iommu-support.patch
+Patch587: Reserve-the-crashkernel-region-in-the-E820.-This-pre.patch
+Patch588: xen-swiotlb-rework-early-repeat-code.patch
+Patch589: CA-433052-xen-swiotlb-Check-the-segment-boundary-in-.patch
+Patch590: arch-x86-xen-add-infrastruction-in-xen-to-support-gv.patch
+Patch591: drm-i915-gvt-write-guest-ppgtt-entry-for-xengt-suppo.patch
+Patch592: drm-i915-xengt-xengt-moudule-initial-files.patch
+Patch593: drm-i915-xengt-check-on_destroy-on-pfn_to_mfn.patch
+Patch594: arch-x86-xen-Import-x4.9-interface-for-ioreq.patch
+Patch595: i915-gvt-xengt.c-Use-new-dm_op-instead-of-hvm_op.patch
+Patch596: i915-gvt-xengt.c-New-interface-to-write-protect-PPGT.patch
+Patch597: i915-gvt-xengt.c-Select-vgpu-type-according-to-low_g.patch
+Patch598: drm-i915-gvt-Don-t-output-error-message-when-DomU-ma.patch
+Patch599: drm-i915-gvt-xengt-Correctly-get-low-mem-max-gfn.patch
+Patch600: drm-i915-gvt-Fix-dom0-call-trace-at-shutdown-or-rebo.patch
+Patch601: hvm-dm_op.h-Sync-dm_op-interface-to-xen-4.9-release.patch
+Patch602: drm-i915-gvt-Apply-g2h-adjust-for-GTT-mmio-access.patch
+Patch603: drm-i915-gvt-Apply-g2h-adjustment-during-fence-mmio-.patch
+Patch604: drm-i915-gvt-Patch-the-gma-in-gpu-commands-during-co.patch
+Patch605: drm-i915-gvt-Retrieve-the-guest-gm-base-address-from.patch
+Patch606: drm-i915-gvt-Align-the-guest-gm-aperture-start-offse.patch
+Patch607: drm-i915-gvt-Add-support-to-new-VFIO-subregion-VFIO_.patch
+Patch608: drm-i915-gvt-Implement-vGPU-status-save-and-restore-.patch
+Patch609: vfio-Implement-new-Ioctl-VFIO_IOMMU_GET_DIRTY_BITMAP.patch
+Patch610: drm-i915-gvt-Add-dev-node-for-vGPU-state-save-restor.patch
+Patch611: drm-i915-gvt-Add-interface-to-control-the-vGPU-runni.patch
+Patch612: drm-i915-gvt-Modify-the-vGPU-save-restore-logic-for-.patch
+Patch613: drm-i915-gvt-Add-log-dirty-support-for-XENGT-migrati.patch
+Patch614: drm-i915-gvt-xengt-Add-iosrv_enabled-to-track-iosrv-.patch
+Patch615: drm-i915-gvt-Add-xengt-ppgtt-write-handler.patch
+Patch616: drm-i915-gvt-xengt-Impliment-mpt-dma_map-unmap_guest.patch
+Patch617: drm-i915-gvt-introduce-a-new-VFIO-region-for-vfio-de.patch
+Patch618: drm-i915-gvt-change-the-return-value-of-opregion-acc.patch
+Patch619: drm-i915-gvt-Rebase-the-code-to-gvt-staging-for-live.patch
+Patch620: drm-i915-gvt-Apply-g2h-adjustment-to-buffer-start-gm.patch
+Patch621: drm-i915-gvt-Fix-xengt-opregion-handling-in-migratio.patch
+Patch622: drm-i915-gvt-XenGT-migration-optimize.patch
+Patch623: drm-i915-gvt-Add-vgpu-execlist-info-into-migration-d.patch
+Patch624: drm-i915-gvt-Emulate-ring-mode-register-restore-for-.patch
+Patch625: drm-i915-gvt-Use-copy_to_user-to-return-opregion.patch
+Patch626: drm-i915-gvt-Expose-opregion-in-vgpu-open.patch
+Patch627: drm-i915-gvt-xengt-Don-t-shutdown-vm-at-ioreq-failur.patch
+Patch628: drm-i915-gvt-Emulate-hw-status-page-address-register.patch
+Patch629: drm-i915-gvt-migration-copy-vregs-on-vreg-load.patch
+Patch630: drm-i915-gvt-Fix-a-command-corruption-caused-by-live.patch
+Patch631: drm-i915-gvt-update-force-to-nonpriv-register-whitel.patch
+Patch632: drm-i915-gvt-xengt-Fix-xengt-instance-destroy-error.patch
+Patch633: drm-i915-gvt-invalidate-old-ggtt-page-when-update-gg.patch
+Patch634: drm-i915-gvt-support-inconsecutive-partial-gtt-entry.patch
+Patch635: set-XENMEM_get_mfn_from_pfn-hypercall-number.patch
+Patch636: gvt-enforce-primary-class-id.patch
+Patch637: gvt-use-xs-vgpu-type.patch
+Patch638: xengt-pviommu-basic.patch
+Patch639: xengt-pviommu-unmap.patch
+Patch640: get_domctl_interface_version.patch
+Patch641: xengt-fix-shutdown-failures.patch
+Patch642: xengt-i915-gem-vgtbuffer.patch
+Patch643: xengt-gtt-2m-alignment.patch
+Patch644: THIS-PATCH-IS-NOT-INTENDED-TO-BE-UPSTREAMED-IT-HAS-O.patch
+Patch645: The-current-implementation-of-idle_cpu-only-consider.patch
+Patch646: default-xen-swiotlb-size-128MiB.patch
+Patch647: On-a-16-node-virtual-cluster-with-e1000-NICs-joining.patch
+Patch648: CA-430722-dlm-bound-TCP-failure-detection-with-TCP_U.patch
+Patch649: Add-some-randomisation-to-the-GFS2-resource-group-al.patch
+Patch650: When-under-heavy-I-O-load-from-two-or-more-hosts-the.patch
+Patch651: Look-for-inconsistencies-in-sweep_bh_for_rgrps.patch
+Patch652: Fixing-a-GFS2-deadlock-requires-changing-struct-ioma.patch
+Patch653: Add-auxiliary-bus-support.patch
+Patch654: driver-core-auxiliary-bus-move-slab.h-from-include-f.patch
+Patch655: driver-core-auxiliary-bus-make-remove-function-retur.patch
+Patch656: driver-core-auxiliary-bus-minor-coding-style-tweaks.patch
+Patch657: driver-core-auxiliary-bus-Fix-auxiliary-bus-shutdown.patch
+Patch658: driver-core-auxiliary-bus-Fix-calling-stage-for-auxi.patch
+Patch659: driver-core-auxiliary-bus-Remove-unneeded-module-bit.patch
+Patch660: driver-core-auxiliary-bus-Fix-memory-leak-when-drive.patch
+Patch661: Documentation-auxiliary_bus-Clarify-auxiliary_device.patch
+Patch662: Documentation-auxiliary_bus-Clarify-__auxiliary_driv.patch
+Patch663: Documentation-auxiliary_bus-Clarify-the-release-of-d.patch
+Patch664: Documentation-auxiliary_bus-Move-the-text-into-the-c.patch
+Patch665: CP-41018-Make-CONFIG_AUXILIARY_BUS-y-work.patch
+Patch666: SDEV_EVT_LUN_CHANGE_REPORTED-events-should-only-be-r.patch
+Patch667: XSI-2150-Avoid-deadlocks-on-NFS-spinlocks.patch
+# Patch668: ("abi-version") ; removed as we are actually changing the kABI now
 
 # XCP-ng patches
 
@@ -848,39 +854,27 @@ Patch1032: localversion-st-rm-to-avoid-conflicts-with-yum-s-rpm.patch
 # CVE-2026-143152
 Patch1033: tcp-do-not-coalesce-segments-after-FIN.patch
 
-# XSA-544
-Patch1034: xen-blkback-avoid-freeing-xenbus-device-before-end-o.patch
-
-# XSA-545
-Patch1035: xen-pciback-fix-config-space-access-validation.patch
-
-# XSA-546
-Patch1036: xen-netback-serialise-multicast-filter-list-updates-.patch
-
-# XSA-547
-Patch1037: xen-netback-reset-the-hash-configuration-when-the-co.patch
-
 # Fixes for regressions in CIP kernel due to missing iterative backports
-Patch1038: xen-gntdev-fix-deadlock-between-map-ioctl-and-mmap.patch
-Patch1039: xen-netback-move-removal-of-hotplug-status-to-the-ri.patch
-Patch1040: xen-swiotlb-relax-alignment-requirements.patch
+Patch1034: xen-netback-move-removal-of-hotplug-status-to-the-ri.patch
+Patch1035: xen-gntdev-fix-deadlock-between-map-ioctl-and-mmap.patch
+Patch1036: xen-swiotlb-relax-alignment-requirements.patch
 
 # GSO fixes
-Patch1041: net-gso-Forbid-IPv6-TSO-with-extensions-on-devices-w.patch
-Patch1042: net-mpls-error-out-if-inner-headers-are-not-set.patch
-Patch1043: net-correctly-handle-tunneled-traffic-on-IPV6_CSUM-G.patch
-Patch1044: net-extend-IPv6-exthdr-detection-of-tunneled-packets.patch
+Patch1037: net-gso-Forbid-IPv6-TSO-with-extensions-on-devices-w.patch
+Patch1038: net-mpls-error-out-if-inner-headers-are-not-set.patch
+Patch1039: net-correctly-handle-tunneled-traffic-on-IPV6_CSUM-G.patch
+Patch1040: net-extend-IPv6-exthdr-detection-of-tunneled-packets.patch
 
 # Stuck qdisc fixes
-Patch1045: net-sched-fix-race-between-deactivation-and-dequeue-.patch
-Patch1046: net-sched-fix-packet-stuck-problem-for-lockless-qdis.patch
-Patch1047: net-sched-fix-tx-action-rescheduling-issue-during-de.patch
-Patch1048: net-sched-fix-tx-action-reschedule-issue-with-stoppe.patch
-Patch1049: net-sched-add-barrier-to-ensure-correct-ordering-for.patch
-Patch1050: net-sched-fix-lockdep_set_class-typo-error-for-sch-s.patch
-Patch1051: net-sched-fixed-barrier-to-prevent-skbuff-sticking-i.patch
-Patch1052: net-sched-add-barrier-to-fix-packet-stuck-problem-fo.patch
-Patch1053: net-sched-avoid-qdisc_reset_all_tx_gt-vs-dequeue-rac.patch
+Patch1041: net-sched-fix-race-between-deactivation-and-dequeue-.patch
+Patch1042: net-sched-fix-packet-stuck-problem-for-lockless-qdis.patch
+Patch1043: net-sched-fix-tx-action-rescheduling-issue-during-de.patch
+Patch1044: net-sched-fix-tx-action-reschedule-issue-with-stoppe.patch
+Patch1045: net-sched-add-barrier-to-ensure-correct-ordering-for.patch
+Patch1046: net-sched-fix-lockdep_set_class-typo-error-for-sch-s.patch
+Patch1047: net-sched-fixed-barrier-to-prevent-skbuff-sticking-i.patch
+Patch1048: net-sched-add-barrier-to-fix-packet-stuck-problem-fo.patch
+Patch1049: net-sched-avoid-qdisc_reset_all_tx_gt-vs-dequeue-rac.patch
 
 %description
 The kernel package contains the Linux kernel (vmlinuz), the core of any
@@ -1254,6 +1248,20 @@ fi
 %{?_cov_results_package}
 
 %changelog
+
+* Thu Dec 17 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.325-cip137.8.0.52.1.0.kernelpreview.1
+- Sync with 4.19.19-8.0.52.1
+- *** Upstream changelog ***
+  * Thu Dec 17 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.19-8.0.52.1
+  - Sync with 4.19.19-8.0.52
+  - *** Upstream changelog ***
+    * Thu Dec 10 2026 Alex Brett <alex.brett@citrix.com> - 4.19.19-8.0.52
+    - CA-434240: Backport fix for CVE-2026-139281
+    - CA-434241: Backport fix for CVE-2026-143532
+    - CA-434242: Fix for XSA-544 / CVE-2026-145927
+    - CA-434243: Fix for XSA-545 / CVE-2026-145924
+    - CA-434244: Fix for XSA-546 / CVE-2026-145925
+    - CA-434245: Fix for XSA-547 / CVE-2026-145926
 
 * Wed Dec 16 2026 Tu Dinh <ngoc-tu.dinh@vates.tech> - 4.19.325-cip137.8.0.51.3.2.kernelpreview.1
 - Add GSO fix for NDISTest OffloadLSO

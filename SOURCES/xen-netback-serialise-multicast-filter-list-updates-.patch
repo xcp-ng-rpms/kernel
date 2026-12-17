@@ -29,11 +29,9 @@ Fixes: 210c34dcd8d9 ("xen-netback: add support for multicast control")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
 Reviewed-by: Juergen Gross <jgross@suse.com>
-Signed-off-by: Juergen Gross <jgross@suse.com>
-
-[Quentin: Backport to v4.19.19 from xsa546-linux.patch:
-- drivers/net/xen-netback/netback.c: use explicit spin_lock()/spin_unlock()
-instead of guard(spinlock) as include/linux/cleanup.h does not exist in v4.19.]
+[ Use explicit spin_lock()/spin_unlock(); 4.19 has no guard(). ]
+(cherry picked from commit eefd1a52182c4b44dfff3eaaf2b987bbf25ca23d)
+(cherry picked from commit f3daa7ddf39796302eb969444c1c72d596677cbc)
 ---
  drivers/net/xen-netback/common.h    |  1 +
  drivers/net/xen-netback/interface.c |  1 +
