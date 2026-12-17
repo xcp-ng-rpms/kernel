@@ -7,15 +7,15 @@ Subject: [PATCH] Write each kthread's pid into xenstore so that it can be
 
 Signed-off-by: Ross Lagerwall <ross.lagerwall@citrix.com>
 ---
- drivers/block/xen-blkback/common.h | 17 +++++++--
- drivers/block/xen-blkback/xenbus.c | 61 +++++++++++++++++++++++++-----
- 2 files changed, 66 insertions(+), 12 deletions(-)
+ drivers/block/xen-blkback/common.h | 18 +++++++--
+ drivers/block/xen-blkback/xenbus.c | 62 +++++++++++++++++++++++++-----
+ 2 files changed, 67 insertions(+), 13 deletions(-)
 
 diff --git a/drivers/block/xen-blkback/common.h b/drivers/block/xen-blkback/common.h
-index 584f822f15ce..86df03f761ed 100644
+index 584f822f15ce..98fcfb3519f9 100644
 --- a/drivers/block/xen-blkback/common.h
 +++ b/drivers/block/xen-blkback/common.h
-@@ -231,7 +231,14 @@ struct xen_vbd {
+@@ -231,7 +231,15 @@ struct xen_vbd {
  	unsigned int		overflow_max_grants:1;
  };
  
@@ -27,11 +27,12 @@ index 584f822f15ce..86df03f761ed 100644
 +	unsigned		major;
 +	unsigned		minor;
 +	char			*mode;
++	bool			device_ref;
 +};
  
  /* Number of requests that we can fit in a ring */
  #define XEN_BLKIF_REQS_PER_PAGE		32
-@@ -366,8 +373,12 @@ struct pending_req {
+@@ -366,8 +374,12 @@ struct pending_req {
  #define xen_blkif_get(_b) (atomic_inc(&(_b)->refcnt))
  #define xen_blkif_put(_b)				\
  	do {						\
@@ -47,10 +48,10 @@ index 584f822f15ce..86df03f761ed 100644
  
  struct phys_req {
 diff --git a/drivers/block/xen-blkback/xenbus.c b/drivers/block/xen-blkback/xenbus.c
-index e99c71ebc548..a9fd32a48ede 100644
+index bbbe93b48a66..a1080a1c5027 100644
 --- a/drivers/block/xen-blkback/xenbus.c
 +++ b/drivers/block/xen-blkback/xenbus.c
-@@ -26,15 +26,6 @@
+@@ -26,16 +26,6 @@
  /* On the XenBus the max length of 'ring-ref%u'. */
  #define RINGREF_NAME_LEN (20)
  
@@ -61,12 +62,13 @@ index e99c71ebc548..a9fd32a48ede 100644
 -	unsigned		major;
 -	unsigned		minor;
 -	char			*mode;
+-	bool			device_ref;
 -};
 -
  static struct kmem_cache *xen_blkif_cachep;
  static void connect(struct backend_info *);
  static int connect_ring(struct backend_info *);
-@@ -81,12 +72,26 @@ static int blkback_name(struct xen_blkif *blkif, char *buf)
+@@ -82,12 +72,26 @@ static int blkback_name(struct xen_blkif *blkif, char *buf)
  	return 0;
  }
  
@@ -93,7 +95,7 @@ index e99c71ebc548..a9fd32a48ede 100644
  
  	/* Not ready to connect? */
  	if (!blkif->rings || !blkif->rings[0].irq || !blkif->vbd.bdev)
-@@ -114,6 +119,13 @@ static void xen_update_blkif_status(struct xen_blkif *blkif)
+@@ -115,6 +119,13 @@ static void xen_update_blkif_status(struct xen_blkif *blkif)
  	}
  	invalidate_inode_pages2(blkif->vbd.bdev->bd_inode->i_mapping);
  
@@ -107,7 +109,7 @@ index e99c71ebc548..a9fd32a48ede 100644
  	for (i = 0; i < blkif->nr_rings; i++) {
  		ring = &blkif->rings[i];
  		ring->xenblkd = kthread_run(xen_blkif_schedule, ring, "%s-%d", name, i);
-@@ -124,14 +136,28 @@ static void xen_update_blkif_status(struct xen_blkif *blkif)
+@@ -125,14 +136,28 @@ static void xen_update_blkif_status(struct xen_blkif *blkif)
  					"start %s-%d xenblkd", name, i);
  			goto out;
  		}
@@ -136,7 +138,7 @@ index e99c71ebc548..a9fd32a48ede 100644
  	return;
  }
  
-@@ -264,6 +290,14 @@ static int xen_blkif_disconnect(struct xen_blkif *blkif)
+@@ -265,6 +290,14 @@ static int xen_blkif_disconnect(struct xen_blkif *blkif)
  	unsigned int j, r;
  	bool busy = false;
  	struct xen_blkif_ring *rings;
@@ -151,7 +153,7 @@ index e99c71ebc548..a9fd32a48ede 100644
  
  	for (r = 0; r < blkif->nr_rings; r++) {
  		struct xen_blkif_ring *ring = &blkif->rings[r];
-@@ -274,6 +308,9 @@ static int xen_blkif_disconnect(struct xen_blkif *blkif)
+@@ -275,6 +308,9 @@ static int xen_blkif_disconnect(struct xen_blkif *blkif)
  
  		if (ring->xenblkd) {
  			kthread_stop(ring->xenblkd);
@@ -161,7 +163,7 @@ index e99c71ebc548..a9fd32a48ede 100644
  			ring->xenblkd = NULL;
  			wake_up(&ring->shutdown_wq);
  		}
-@@ -323,6 +360,7 @@ static int xen_blkif_disconnect(struct xen_blkif *blkif)
+@@ -324,6 +360,7 @@ static int xen_blkif_disconnect(struct xen_blkif *blkif)
  		WARN_ON(i != (XEN_BLKIF_REQS_PER_PAGE * blkif->nr_ring_pages));
  		ring->active = false;
  	}
@@ -169,7 +171,7 @@ index e99c71ebc548..a9fd32a48ede 100644
  	if (busy)
  		return -EBUSY;
  
-@@ -347,6 +385,11 @@ static int xen_blkif_disconnect(struct xen_blkif *blkif)
+@@ -353,6 +390,11 @@ static int xen_blkif_disconnect(struct xen_blkif *blkif)
  static void xen_blkif_free(struct xen_blkif *blkif)
  {
  	WARN_ON(xen_blkif_disconnect(blkif));
