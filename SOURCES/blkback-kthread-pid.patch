@@ -9,7 +9,7 @@ diff --git a/drivers/block/xen-blkback/common.h b/drivers/block/xen-blkback/comm
 index 1d3002d773f7..e41d5e246c7e 100644
 --- a/drivers/block/xen-blkback/common.h
 +++ b/drivers/block/xen-blkback/common.h
-@@ -231,7 +231,14 @@ struct xen_vbd {
+@@ -231,7 +231,15 @@ struct xen_vbd {
  	unsigned int		overflow_max_grants:1;
  };
  
@@ -21,11 +21,12 @@ index 1d3002d773f7..e41d5e246c7e 100644
 +	unsigned		major;
 +	unsigned		minor;
 +	char			*mode;
++	bool			device_ref;
 +};
  
  /* Number of requests that we can fit in a ring */
  #define XEN_BLKIF_REQS_PER_PAGE		32
-@@ -365,8 +372,12 @@ struct pending_req {
+@@ -365,8 +373,12 @@ struct pending_req {
  #define xen_blkif_get(_b) (atomic_inc(&(_b)->refcnt))
  #define xen_blkif_put(_b)				\
  	do {						\
@@ -44,7 +45,7 @@ diff --git a/drivers/block/xen-blkback/xenbus.c b/drivers/block/xen-blkback/xenb
 index dc954fbc664f..c31dc95a3513 100644
 --- a/drivers/block/xen-blkback/xenbus.c
 +++ b/drivers/block/xen-blkback/xenbus.c
-@@ -26,15 +26,6 @@
+@@ -26,16 +26,6 @@
  /* On the XenBus the max length of 'ring-ref%u'. */
  #define RINGREF_NAME_LEN (20)
  
@@ -55,6 +56,7 @@ index dc954fbc664f..c31dc95a3513 100644
 -	unsigned		major;
 -	unsigned		minor;
 -	char			*mode;
+-	bool			device_ref;
 -};
 -
  static struct kmem_cache *xen_blkif_cachep;
