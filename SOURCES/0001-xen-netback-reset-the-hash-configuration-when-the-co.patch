@@ -1,4 +1,4 @@
-From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From d369d8cad458e6d1cc66b92a3f9e03c7286b7b45 Mon Sep 17 00:00:00 2001
 From: Jiwoo Kim <arpe1618@gmail.com>
 Date: Fri, 4 Dec 2026 16:11:33 +0100
 Subject: [PATCH] xen-netback: reset the hash configuration when the control
@@ -41,7 +41,7 @@ Fixes: 40d8abdee806 ("xen-netback: add control protocol implementation")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
 Reviewed-by: Juergen Gross <jgross@suse.com>
-Signed-off-by: Juergen Gross <jgross@suse.com>
+(cherry picked from commit d369d8cad458e6d1cc66b92a3f9e03c7286b7b45)
 ---
  drivers/net/xen-netback/hash.c      | 10 ++++++++++
  drivers/net/xen-netback/interface.c |  2 +-
@@ -67,10 +67,10 @@ index bb7545ab9cd1..d236b421bcf5 100644
 +	vif->hash.size = 0;
  }
 diff --git a/drivers/net/xen-netback/interface.c b/drivers/net/xen-netback/interface.c
-index 6aa3ca344901..3e6002ff4a9d 100644
+index f0362deb35e4..33962e85c987 100644
 --- a/drivers/net/xen-netback/interface.c
 +++ b/drivers/net/xen-netback/interface.c
-@@ -820,9 +820,9 @@ void xenvif_disconnect_data(struct xenvif *vif)
+@@ -821,9 +821,9 @@ void xenvif_disconnect_data(struct xenvif *vif)
  void xenvif_disconnect_ctrl(struct xenvif *vif)
  {
  	if (vif->ctrl_irq) {
@@ -81,3 +81,6 @@ index 6aa3ca344901..3e6002ff4a9d 100644
  	}
  
  	if (vif->ctrl.sring) {
+-- 
+2.53.0
+
