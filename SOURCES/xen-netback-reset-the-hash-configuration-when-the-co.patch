@@ -41,7 +41,8 @@ Fixes: 40d8abdee806 ("xen-netback: add control protocol implementation")
 Cc: stable@vger.kernel.org
 Signed-off-by: Jiwoo Kim <arpe1618@gmail.com>
 Reviewed-by: Juergen Gross <jgross@suse.com>
-Signed-off-by: Juergen Gross <jgross@suse.com>
+(cherry picked from commit d369d8cad458e6d1cc66b92a3f9e03c7286b7b45)
+(cherry picked from commit c5e5507fb8b028da15c67e011404ab7ebd51eb21)
 ---
  drivers/net/xen-netback/hash.c      | 10 ++++++++++
  drivers/net/xen-netback/interface.c |  2 +-
