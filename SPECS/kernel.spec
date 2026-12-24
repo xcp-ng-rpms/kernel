@@ -51,7 +51,7 @@
 Name: kernel
 License: GPLv2
 Version: %{usver}
-Release: cip%{cipver}.%{?xsrel}.1.1.kernelpreview.1%{?dist}
+Release: cip%{cipver}.%{?xsrel}.1.1.kernelpreview.1~extrabackports.1%{?dist}
 ExclusiveArch: x86_64
 ExclusiveOS: Linux
 Summary: The Linux kernel
