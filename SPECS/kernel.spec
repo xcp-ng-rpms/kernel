@@ -51,7 +51,7 @@
 Name: kernel
 License: GPLv2
 Version: %{usver}
-Release: cip%{cipver}.%{?xsrel}.1.0.kernelpreview.1%{?dist}
+Release: cip%{cipver}.%{?xsrel}.1.1.kernelpreview.1%{?dist}
 ExclusiveArch: x86_64
 ExclusiveOS: Linux
 Summary: The Linux kernel
@@ -876,6 +876,45 @@ Patch1047: net-sched-fixed-barrier-to-prevent-skbuff-sticking-i.patch
 Patch1048: net-sched-add-barrier-to-fix-packet-stuck-problem-fo.patch
 Patch1049: net-sched-avoid-qdisc_reset_all_tx_gt-vs-dequeue-rac.patch
 
+# Network driver fixes
+Patch1050: tg3-Invert-restart-quirk-logic-to-restrict-SNP-power.patch
+Patch1051: bnxt_en-Fix-RX-consumer-index-logic-in-the-error-pat.patch
+Patch1052: net-mlx5e-Rx-Fix-checksum-calculation-for-new-hardwa.patch
+
+# Xen PV guests: allow larger contiguous memory regions
+Patch1053: x86-xen-allow-larger-contiguous-memory-regions-in-PV.patch
+
+# Netfilter, openvswitch and mlx5e fixes
+Patch1054: netfilter-nf_tables-nft_set_rbtree-fix-spurious-inse.patch
+Patch1055: netfilter-nf_tables-reject-immediate-NF_QUEUE-verdic.patch
+Patch1056: openvswitch-always-update-flow-key-after-nat.patch
+Patch1057: Revert-net-mlx5e-Block-offload-of-outer-header-csum-.patch
+
+# ext4 fixes
+Patch1058: ext4-add-two-helper-functions-extent_logical_end-and.patch
+Patch1059: ext4-fix-BUG-in-ext4_mb_new_inode_pa-due-to-overflow.patch
+Patch1060: ext4-correct-best-extent-lstart-adjustment-logic.patch
+Patch1061: ext4-skip-extra-isize-expansion-while-unmounting.patch
+
+# NFS and SMB client fixes
+Patch1062: NFS-Don-t-revalidate-the-directory-permissions-on-a-.patch
+Patch1063: NFS-Don-t-gratuitously-clear-the-inode-cache-when-lo.patch
+Patch1064: smb-client-avoid-leaking-refcount-in-cifs_queue_oplo.patch
+
+# md/raid5 and PCI fixes
+Patch1065: md-raid5-validate-payload-size-before-calculating-pa.patch
+Patch1066: PCI-Fix-pci_slot_trylock-error-handling.patch
+Patch1067: PCI-AER-Fix-struct-pci_dev-reference-leak-in-aer_pro.patch
+
+# Core kernel and security fixes (futex, signal, keys, timers, cgroup, mount)
+Patch1068: futex-Clear-stale-exiting-pointer-in-futex_lock_pi-r.patch
+Patch1069: signal-skip-blocked-signals-in-dequeue_synchronous_s.patch
+Patch1070: keys-Protect-the-read-method-check-against-type-remo.patch
+Patch1071: timers-Move-clearing-of-base-timer_running-under-bas.patch
+Patch1072: cgroup-v1-Correct-privileges-check-in-release_agent-.patch
+Patch1073: use-uniform-permission-checks-for-all-mount-propagat.patch
+Patch1074: KEYS-Protect-the-update-method-check-against-type-re.patch
+
 %description
 The kernel package contains the Linux kernel (vmlinuz), the core of any
 Linux operating system. The kernel handles the basic functions of the operating
@@ -1248,6 +1287,25 @@ fi
 %{?_cov_results_package}
 
 %changelog
+
+* Thu Dec 24 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.325-cip137.8.0.52.1.1.kernelpreview.1
+- Backport upstream and stable fixes:
+  - Network drivers: tg3 SNP restart quirk, bnxt_en RX consumer index in the
+    error path, mlx5e RX checksum on new hardware and outer UDP tunnel
+    checksum offload with GSO partial
+  - Xen PV guests: allow larger contiguous memory regions
+  - Netfilter: nft_set_rbtree spurious insertion failure, reject immediate
+    NF_QUEUE verdict
+  - Open vSwitch: always update the flow key after NAT
+  - ext4: mballoc overflow BUG and best extent adjustment, extra isize
+    expansion while unmounting
+  - NFS: avoid needless directory cache invalidation on lookup failure
+  - SMB client: refcount leak when queueing an oplock break
+  - md/raid5: validate journal payload size
+  - PCI: pci_slot_trylock() error handling, AER pci_dev reference leak
+  - futex, signal and timers fixes
+  - Security: keys read/update races against key type removal, cgroup-v1
+    release_agent privilege check, mount propagation permission checks
 
 * Thu Dec 17 2026 Quentin Casasnovas <quentin.casasnovas@vates.tech> - 4.19.325-cip137.8.0.52.1.0.kernelpreview.1
 - Sync with 4.19.19-8.0.52.1
